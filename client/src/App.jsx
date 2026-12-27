@@ -1,122 +1,81 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { Routes, Route } from "react-router-dom";
+import Navbar from "./components/common/Navbar.jsx";
+import Footer from "./components/common/Footer.jsx";
+import Home from "./pages/public/Home.jsx";
+import About from "./pages/public/About.jsx";
+import Services from "./pages/public/Services.jsx";
+import Projects from "./pages/public/Projects.jsx";
+import ProjectDetails from "./pages/public/ProjectDetails.jsx";
+import Gallery from "./pages/public/Gallery.jsx";
+import Contact from "./pages/public/Contact.jsx";
+import "./App.css";
 
-function App() {
-  const [count, setCount] = useState(0)
-
+function Placeholder({ title }) {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    <main className="sc-page">
+      <div className="sc-container">
+        <h1>{title}</h1>
+        <p className="sc-text-muted">Page under construction.</p>
+      </div>
+    </main>
+  );
 }
 
-export default App
+export default function App() {
+  return (
+    <div className="sc-app">
+      <Navbar />
+
+      <div className="sc-app__main">
+        <Routes>
+          {/* ============ PUBLIC ROUTES ============ */}
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/:slug" element={<ProjectDetails />} />
+          <Route path="/gallery" element={<Gallery />} />
+          <Route path="/contact" element={<Contact />} />
+
+          {/* ============ ADMIN ROUTES ============ */}
+          <Route
+            path="/admin/login"
+            element={<Placeholder title="Admin Login" />}
+          />
+          <Route
+            path="/admin"
+            element={<Placeholder title="Admin Dashboard" />}
+          />
+          <Route
+            path="/admin/projects"
+            element={<Placeholder title="Projects Management" />}
+          />
+          <Route
+            path="/admin/gallery"
+            element={<Placeholder title="Gallery Management" />}
+          />
+          <Route
+            path="/admin/services"
+            element={<Placeholder title="Services Management" />}
+          />
+          <Route
+            path="/admin/enquiries"
+            element={<Placeholder title="Enquiries Management" />}
+          />
+          <Route
+            path="/admin/settings"
+            element={<Placeholder title="Settings" />}
+          />
+
+          {/* ============ 404 ============ */}
+          <Route
+            path="*"
+            element={<Placeholder title="404 – Page Not Found" />}
+          />
+        </Routes>
+      </div>
+
+      <Footer />
+    </div>
+  );
+}
